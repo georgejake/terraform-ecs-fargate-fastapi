@@ -52,6 +52,13 @@
     - Task Role --> Your app's needs — e.g., read from S3, write to DynamoDB
 - How we wire the role into task defintion
     - Inside aws_ecs_task_definition we mentione execution_role_arn = aws_iam_role.     ecs_task_execution_role.arn
+- AWS Secrets Manager
+    - For the ECS to pull the image we have to give docker hub userid/access token
+    - This should be defined in AWS secerts manager
+    - Secrets Manager can cause billing to trigger (delete the secrets manager after use)
+- aws_iam_role_policy_attachment v/s aws_iam_role_policy     
+    - aws_iam_role_policy_attachment = role + managed policy link
+    - aws_iam_role_policy = role + inline policy document
 
      
 
